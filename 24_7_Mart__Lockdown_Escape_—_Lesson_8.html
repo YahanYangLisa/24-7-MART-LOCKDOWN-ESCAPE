@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="bauhaus">
+  <title>24/7 Mart: Lockdown Escape — Lesson 8</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      /* Ink */
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      /* Lines */
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      /* Accents */
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #116631;
+      --positive-container: #d8f3dc;
+      --warning: #8a6400;
+      --error-container: #fde8e8;
+
+      /* Focus */
+      --focus: #0055ff;
+
+      /* Data series */
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Masthead / Opening Title */
+    .masthead {
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-lg);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+    .lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Bauhaus Block */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Section opening accent */
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-md);
+    }
+    .section-open--red { --accent: var(--secondary); }
+    .section-open--yellow { --accent: var(--primary-container); }
+    .section-open--black { --accent: var(--primary); }
+    .section-open--blue { --accent: var(--tertiary); }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Zone Navigation Strip */
+    .zone-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 68px;
+      padding: var(--space-sm);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .zone-tab:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+    }
+    .zone-tab:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .zone-tab.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .zone-tab.is-cleared {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .zone-tab.is-active.is-cleared {
+      background: var(--primary-container);
+    }
+    .zone-tab:disabled {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      opacity: 0.7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .zone-tab__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .zone-tab__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+
+    /* Exit Code HUD */
+    .code-slots {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .code-digit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .code-digit.is-unlocked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .code-digit__label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar (wordless red bar!) */
+    .progress-track {
+      height: 14px;
+      border: var(--border-medium);
+      background: var(--background);
+      margin-bottom: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Verbatim Memo Box */
+    .memo-box {
+      border-left: var(--rule-heavy);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .memo-box__label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .memo-box p {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+
+    /* Sub-challenge card */
+    .challenge-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      container-type: inline-size;
+    }
+    .challenge-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+    .status-badge.is-solved {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Feedback banner */
+    .feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      display: none;
+    }
+    .feedback.is-visible { display: block; }
+    .feedback--ok {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback--err {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Zone 1: Shelf Arranger */
+    .shelf-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .item-tray {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tray-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tray-item.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .tray-item__name {
+      font-weight: 700;
+      font-family: var(--font-headline);
+    }
+    .tray-item__clue {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .shelf-rack {
+      border: var(--border-thick);
+      background: var(--surface-container-high);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .shelf-tier {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      min-height: 82px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .shelf-tier:hover {
+      background: var(--surface-container);
+    }
+    .shelf-tier__label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+    .shelf-placed-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .placed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Zone 1B: Verbatim Cloze */
+    .cloze-passage {
+      line-height: 2;
+      font-size: 1rem;
+      margin-bottom: var(--space-md);
+    }
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      min-height: 34px;
+      padding: 0 var(--space-sm);
+      margin-inline: 2px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .cloze-slot.is-active {
+      background: var(--primary-container);
+      outline: 2px solid var(--focus);
+    }
+    .cloze-slot.is-filled {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .word-bank-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .word-tile {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .word-tile:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .word-tile:disabled {
+      opacity: 0.35;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Zone 2A: Conveyor Sorter */
+    .sorter-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sorter-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+    }
+    .toggle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .choice-btn.is-picked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Inputs & Selects (Bauhaus thick bottom border or crisp field) */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .bauhaus-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bauhaus-select:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    /* Zone 3A: Sequence Scramble */
+    .seq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seq-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .seq-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+    .seq-controls {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    /* Zone 3B: Swap Wrong Word */
+    .swap-card {
+      padding: var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-sm);
+    }
+    .wrong-word {
+      background: var(--error-container);
+      color: var(--error);
+      padding: 2px 6px;
+      border: var(--border-medium);
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    /* Zone 4: Collocations & Letter Tiles */
+    .match-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .match-card.is-selected {
+      background: var(--primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .match-card.is-matched {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .tile-answer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 56px;
+      padding: var(--space-sm);
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-sm);
+      align-items: center;
+    }
+    .letter-tile {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: var(--border-medium);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .letter-tile--bank {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .letter-tile:disabled {
+      opacity: 0.3;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Zone 5: Final Keypad */
+    .keypad-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .keypad-display {
+      border: var(--border-thick);
+      background: var(--primary);
+      color: var(--primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.25em;
+      text-align: center;
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Field Manual Sidebar */
+    .manual-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .vocab-pill-btn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-bottom: var(--border-medium);
+      padding: 0 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-popup-card {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .vocab-entry {
+      border: var(--border-medium);
+      background: var(--background);
+      padding: var(--space-sm);
+    }
+    .vocab-entry__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+    .vocab-entry__pos {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .vocab-entry__ex {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm);
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+    }
+    .text-input:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    .divider {
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Container queries */
+    @container (max-width: 520px) {
+      .shelf-workspace,
+      .match-grid,
+      .keypad-wrap,
+      .sorter-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .zone-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .zone-nav {
+        grid-template-columns: 1fr;
+      }
+      .shelf-workspace,
+      .match-grid,
+      .keypad-wrap,
+      .sorter-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column">
+      <header class="masthead">
+        <div class="kicker">Lesson 8 // Interactive Escape Simulation</div>
+        <h1 class="title">24/7 MART: <mark>LOCKDOWN</mark> ESCAPE</h1>
+        <p class="lede">
+          It is 11:58 PM. The store’s smart security shutters just locked behind you. Solve all 5 store zones using the Reading Selection and Words for Production to collect the 5-digit exit code and escape.
+        </p>
+      </header>
+
+      <!-- 5-Zone Navigation Strip -->
+      <nav aria-label="Store security zones" class="zone-nav" id="zone-nav"></nav>
+
+      <!-- Active Zone Stage -->
+      <section id="zone-stage" aria-live="polite"></section>
+    </main>
+
+    <!-- Right Sidebar: Code Tracker, Walkie-Talkie Hint, Field Manual -->
+    <aside class="side-column" aria-label="Escape HUD and Field Manual">
+      <!-- Exit Code Lockbox -->
+      <div class="block">
+        <div class="kicker kicker--yellow">Master Exit Code</div>
+        <div class="code-slots" id="code-slots"></div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+        <p id="progress-summary" style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+          0 of 11 locks solved. Solve Zone 1 to unlock Zone 2.
+        </p>
+      </div>
+
+      <!-- Walkie-Talkie Hint -->
+      <div class="block">
+        <div class="kicker kicker--blue">Walkie-Talkie Hint</div>
+        <p id="hint-text" style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.9rem;">
+          Need help? Tap the button below to get a clue for the current zone.
+        </p>
+        <button type="button" class="btn btn--sm" id="hint-btn" onclick="showNextHint()">
+          <i data-lucide="radio" width="16" height="16" aria-hidden="true"></i>
+          Get Zone Hint
+        </button>
+      </div>
+
+      <!-- Field Manual: Verbatim Reading Selection & Words for Production -->
+      <div class="block">
+        <div class="kicker">Store Field Manual</div>
+        <div class="manual-tabs" role="tablist" aria-label="Field manual sections">
+          <button type="button" class="btn btn--sm btn--primary" id="tab-passage" onclick="switchManualTab('passage')">
+            Reading Text
+          </button>
+          <button type="button" class="btn btn--sm" id="tab-vocab" onclick="switchManualTab('vocab')">
+            17 Words
+          </button>
+        </div>
+
+        <div id="manual-passage-panel">
+          <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.85rem; color: var(--on-surface-variant);">
+            Tap any highlighted word in the verbatim passage to check its meaning.
+          </p>
+          <div id="inline-vocab-card" class="vocab-popup-card hidden"></div>
+          <div id="verbatim-passage-container" style="display: flex; flex-direction: column; gap: var(--space-sm); font-size: 0.9rem;"></div>
+        </div>
+
+        <div id="manual-vocab-panel" class="hidden">
+          <div class="input-group">
+            <label for="vocab-search" class="input-label">Filter Words for Production</label>
+            <input type="text" id="vocab-search" class="text-input" placeholder="Type a word (e.g. urge, trap)" oninput="filterVocabList(this.value)">
+          </div>
+          <div id="vocab-list" class="vocab-list"></div>
+        </div>
+
+        <div class="divider"></div>
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <label style="display: flex; align-items: center; gap: var(--space-sm); cursor: pointer; font-size: 0.875rem; font-weight: 600;">
+            <input type="checkbox" id="free-explore-toggle" onchange="toggleFreeExplore(this.checked)" style="width: 20px; height: 20px;">
+            Free Explore Mode (unlock all zone tabs)
+          </label>
+          <button type="button" class="btn btn--sm" id="reset-btn" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            Reset Escape Game
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Verbatim Reading Selection paragraphs (footnote markers removed, every word kept identical)
+    var VERBATIM_PARAGRAPHS = [
+      {
+        id: 'p1',
+        label: `Paragraph 1 — Strategy 1: Eye Level`,
+        text: `There’s no need to be embarrassed if you’ve experienced this sudden urge to shop. Convenience stores use certain strategies to make you feel this way. One of these strategies is to follow the “eye level is buy level” rule. The more visible the products are, the easier it is for shoppers to notice and purchase them. Therefore, smart shop owners usually place their most profitable and popular items at the average shopper’s eye level to make sure that those items are most likely to be seen. Similarly, products that are aimed at children, such as toys, are placed on lower shelves so that younger shoppers will surely see them.`
+      },
+      {
+        id: 'p2',
+        label: `Paragraph 2 — Strategy 2: Cash Registers`,
+        text: `Another eye-catching convenience store strategy is to promote impulse purchases of small, cheap items like candy bars. These are displayed near cash registers and are thus easily noticed and within quick reach. Special offers, like “buy one, get one free,” make such little “extras” even more attractive. Since customers are lining up at cash registers to pay for their things anyway, these items can easily be grabbed and added to their shopping baskets on impulse.`
+      },
+      {
+        id: 'p3',
+        label: `Paragraph 3 — Strategy 3: Dining Areas`,
+        text: `A third strategy is to make customers spend more time in stores so that they will spend more money, too. Studies have shown that the longer people stay inside, the more products they buy. Shops take advantage of this by setting up bar-style seating or dining areas. Here, people can read the paper, hold a meeting, or just hang out. Although these customers might start off with just a beverage, they often grow hungry over time. Eventually, they end up purchasing more things like microwave dinners and fruit packs.`
+      },
+      {
+        id: 'p4',
+        label: `Paragraph 4 — Avoiding the Traps`,
+        text: `To avoid falling into any of the traps above, try to be more aware of the clever strategies convenience stores use to get deeper into your pocket. If you can always remember the tricks that shop owners use, you won’t have to worry about spending too much!`
+      }
+    ];
+
+    // All 17 Words for Production from Lesson 8
+    var WORDS_FOR_PRODUCTION = [
+      { word: `familiar`, pos: `adj.`, def: `well-known to someone, usually because that thing or person has often been seen or heard`, ex: `Japanese cartoon characters such as Doraemon, Pikachu, and Totoro are familiar to kids all over the world.` },
+      { word: `urge`, pos: `n. / vt.`, def: `a strong desire to do something; to strongly advise someone to do something`, ex: `Jason had an urge to change his daily routine, so he went swimming after work instead of going straight home.` },
+      { word: `strategy`, pos: `n.`, def: `a plan or method used to achieve a certain aim`, ex: `The salesman’s strategy for closing a deal is to describe the features that make his products better than other companies’.` },
+      { word: `visible`, pos: `adj.`, def: `able to be seen`, ex: `In the sky there are 9,096 stars that are visible to the naked eye.` },
+      { word: `purchase`, pos: `vt. / n.`, def: `to buy; the act of buying something`, ex: `Many people like to purchase goods inside international airports because they don’t need to pay taxes.` },
+      { word: `profitable`, pos: `adj.`, def: `(used for a product or business activity) able to make money (related: profit n./vi.)`, ex: `The locals that live near this harbor have opened several highly profitable seafood restaurants.` },
+      { word: `similarly`, pos: `adv.`, def: `used to indicate that two or more facts, actions, statements, etc. are almost the same (related: similar adj., similarity n.)`, ex: `Many Arctic birds fly south when winter approaches. Similarly, monarch butterflies fly to warmer places during the cold season.` },
+      { word: `aim`, pos: `vt. / n.`, def: `to direct something, such as information, a product, or some action, at a certain person or group of people`, ex: `This picture book is aimed primarily at children under the age of five.` },
+      { word: `impulse`, pos: `n.`, def: `a sudden urge to do something, usually without thinking about the possible results`, ex: `Kate bought an expensive pair of shoes on impulse but later realized she didn’t need them.` },
+      { word: `display`, pos: `vt. / n.`, def: `to put something somewhere so people can easily see it`, ex: `The scooter shop displays some of its most popular models on the front sidewalk to attract potential buyers.` },
+      { word: `offer`, pos: `n. / vt.`, def: `a discounted price for something, usually for a short period of time; to give or provide`, ex: `The buy-two-get-one-free offer on all baked items at this bakery will only last until October 31.` },
+      { word: `customer`, pos: `n.`, def: `a person or company that buys goods or services from a shop or business`, ex: `Mrs. Stewart is used to dealing with angry people because she handles all the customer complaints for a large store.` },
+      { word: `advantage`, pos: `n.`, def: `something that helps one be better or more successful than others`, ex: `It would be to the company’s advantage to promote their new product because the public is not familiar with it.` },
+      { word: `eventually`, pos: `adv.`, def: `in the end, usually after a long period of time or many difficulties (related: eventual adj.)`, ex: `Raymond failed the GEPT the first time, but he tried again and eventually got an excellent score.` },
+      { word: `trap`, pos: `n. / vt.`, def: `a plan to trick people, either by catching them or by making them do something they don’t want to`, ex: `When the boy acted like he was crying, the mother fell into his trap and bought the cookies for him.` },
+      { word: `aware`, pos: `adj.`, def: `knowing or realizing something (related: awareness n.)`, ex: `None of the students was aware that their teacher was actually a famous author.` },
+      { word: `clever`, pos: `adj.`, def: `showing or done in a way that shows intelligent thinking`, ex: `The teacher was really impressed with the students’ clever ideas in their reports.` }
+    ];
+
+    var ZONES = [
+      { id: 1, shortTitle: `Eye Level`, fullTitle: `Zone 1: The Shelf Blueprint`, digit: `3`, digitReason: `3 marketing strategies keep shoppers buying.` },
+      { id: 2, shortTitle: `Checkout`, fullTitle: `Zone 2: The Cash Register Trap`, digit: `1`, digitReason: `“Buy 1, get 1 free” special offers.` },
+      { id: 3, shortTitle: `Dining Area`, fullTitle: `Zone 3: The Midnight Dining Area`, digit: `4`, digitReason: `4 steps from beverage to microwave dinner.` },
+      { id: 4, shortTitle: `Word Safe`, fullTitle: `Zone 4: The Word-Safe Combination`, digit: `6`, digitReason: `6 letters in C-L-E-V-E-R.` },
+      { id: 5, shortTitle: `Exit Door`, fullTitle: `Zone 5: The Final Exit Door`, digit: `0`, digitReason: `0 traps can fool you when you stay aware!` }
+    ];
+
+    var ZONE_HINTS = {
+      1: [
+        `Clue 1: Read Paragraph 1 in the Field Manual. Look at where “most profitable and popular items” go versus where “products that are aimed at children, such as toys” go.`,
+        `Clue 2: For the Word Lock, check the exact order in Paragraph 1: sudden ____ (urge) -> certain ____ (strategies) -> more ____ (visible) -> notice and ____ (purchase) -> most ____ (profitable) -> ____ at children (aimed).`
+      ],
+      2: [
+        `Clue 1: Strategy 2 only focuses on small, cheap items with special offers near cash registers. Toys on lower shelves belong to Zone 1, and microwave dinners belong to Zone 3!`,
+        `Clue 2: For the Receipt Decoder: “put somewhere to be seen” = displays; “buy 1, get 1 free” = offer; “without thinking” = impulse; “person who buys” = customer.`
+      ],
+      3: [
+        `Clue 1: Follow the time words in Paragraph 3: first shops set up seating -> then customers “start off” with a drink -> then “over time” they get hungry -> “Eventually” they buy more food.`,
+        `Clue 2: In Part 3B, “take advantage of” is the idiom; “eventually” means “in the end”; “Similarly” connects two alike facts (Arctic birds and monarch butterflies).`
+      ],
+      4: [
+        `Clue 1: In Part 4A, look at Paragraph 4 for “falling into any of the traps” and “be more aware of”. Look at Paragraph 2 for “on impulse” and Paragraph 3 for “take advantage of”.`,
+        `Clue 2: In Part 4B, an adjective goes before a noun (“profitable items”), “look + adj.” (“look similar”), and “people’s + noun” (“awareness”). In 4C, the 8-letter word is FAMILIAR and the 6-letter word is CLEVER.`
+      ],
+      5: [
+        `Clue 1: Check all 4 paragraphs in the Field Manual to verify each zone’s main idea and the True/False claims.`,
+        `Clue 2: Your 5 collected digits appear in the Master Exit Code box on the right. Enter them in order from Zone 1 to Zone 5!`
+      ]
+    };
+
+    // Default initial state
+    function createDefaultState() {
+      return {
+        currentZone: 1,
+        freeExplore: false,
+        manualTab: 'passage',
+        hintIndex: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+        hintsUsedCount: 0,
+        solved: {
+          z1a: false, z1b: false,
+          z2a: false, z2b: false,
+          z3a: false, z3b: false,
+          z4a: false, z4b: false, z4c: false,
+          z5a: false, z5b: false,
+          escaped: false
+        },
+        // Zone 1A shelf state
+        shelfSelected: 'snack',
+        shelfPlacement: {
+          snack: null,
+          drink: null,
+          toy: null
+        },
+        // Zone 1B cloze state
+        clozeActiveSlot: 0,
+        clozeSlots: [null, null, null, null, null, null],
+        // Zone 2A conveyor sorter
+        sorterPicks: { i1: null, i2: null, i3: null, i4: null },
+        // Zone 2B receipt selects
+        receiptPicks: { r1: '', r2: '', r3: '', r4: '' },
+        // Zone 3A sequence order (indices into Z3_EVENTS)
+        seqOrder: [2, 0, 3, 1],
+        // Zone 3B swap picks
+        swapPicks: { s1: '', s2: '', s3: '' },
+        // Zone 4A match pairs
+        matchSelectedLeft: null,
+        matchPairs: { m1: null, m2: null, m3: null, m4: null },
+        // Zone 4B word forms
+        formPicks: { f1: '', f2: '', f3: '' },
+        // Zone 4C letter tiles
+        tile1Picked: [],
+        tile2Picked: [],
+        // Zone 5A blueprint match
+        bpPicks: { bp1: '', bp2: '', bp3: '', bp4: '' },
+        // Zone 5B true/false
+        tfPicks: { tf1: '', tf2: '', tf3: '' },
+        // Zone 5C keypad input
+        keypadInput: '',
+        pledgeText: ''
+      };
+    }
+
+    var appState = createDefaultState();
+
+    // Zone 1A data
+    var Z1_ITEMS = [
+      { id: 'snack', name: `Profitable Chocolate Bar`, clue: `High profit & popular item`, answer: `eye` },
+      { id: 'drink', name: `Popular Cold Milk Tea`, clue: `Popular drink for average shoppers`, answer: `eye` },
+      { id: 'toy', name: `Children’s Toy Capsule`, clue: `Product aimed at younger shoppers`, answer: `lower` }
+    ];
+
+    // Zone 1B data
+    var Z1_CLOZE_ANSWERS = [`urge`, `strategies`, `visible`, `purchase`, `profitable`, `aimed`];
+    var Z1_CLOZE_BANK = [`aimed`, `impulse`, `profitable`, `purchase`, `strategies`, `urge`, `visible`];
+
+    // Zone 2A data
+    var Z2_SORTER_ITEMS = [
+      { id: 'i1', text: `A small, cheap candy bar displayed near the cash register`, answer: `yes` },
+      { id: 'i2', text: `Mint gum with a “buy one, get one free” offer while you line up`, answer: `yes` },
+      { id: 'i3', text: `A microwave dinner inside the dining area`, answer: `no` },
+      { id: 'i4', text: `A children’s toy placed on a lower shelf`, answer: `no` }
+    ];
+
+    // Zone 2B data
+    var Z2_RECEIPTS = [
+      { id: 'r1', before: `The shop`, after: `its newest snacks near the front so people can easily see them.`, options: [`displays`, `traps`, `aims`], answer: `displays` },
+      { id: 'r2', before: `A “buy one, get one free” special`, after: `makes extras more attractive.`, options: [`urge`, `offer`, `beverage`], answer: `offer` },
+      { id: 'r3', before: `Kate bought a chocolate bar on`, after: `without thinking carefully first.`, options: [`impulse`, `strategy`, `awareness`], answer: `impulse` },
+      { id: 'r4', before: `Every`, after: `who lines up at the register can quickly reach these treats.`, options: [`trap`, `profit`, `customer`], answer: `customer` }
+    ];
+
+    // Zone 3A data
+    var Z3_EVENTS = [
+      { id: 0, text: `Shops take advantage of studies by setting up bar-style seating or dining areas.` },
+      { id: 1, text: `Customers hang out or hold a meeting, and start off with just a beverage.` },
+      { id: 2, text: `Because they stay inside longer, these customers often grow hungry over time.` },
+      { id: 3, text: `Eventually, they end up purchasing more things like microwave dinners and fruit packs.` }
+    ];
+
+    // Zone 3B data
+    var Z3_SWAPS = [
+      { id: 's1', before: `Shops take`, wrong: `problem`, after: `of this study by setting up dining areas.`, options: [`advantage`, `impulse`, `offer`], answer: `advantage` },
+      { id: 's2', before: `Raymond tried again and`, wrong: `never`, after: `got an excellent score in the end.`, options: [`similarly`, `eventually`, `invitingly`], answer: `eventually` },
+      { id: 's3', before: `Arctic birds fly south in winter.`, wrong: `Angrily`, after: `, monarch butterflies fly to warmer places.`, options: [`Eventually`, `Profitably`, `Similarly`], answer: `Similarly` }
+    ];
+
+    // Zone 4A data
+    var Z4_LEFT = [
+      { id: 'm1', label: `fall into a ___` },
+      { id: 'm2', label: `be ___ of the tricks` },
+      { id: 'm3', label: `take ___ of` },
+      { id: 'm4', label: `buy things on ___` }
+    ];
+    var Z4_RIGHT = [
+      { id: 'aware', label: `aware` },
+      { id: 'impulse', label: `impulse` },
+      { id: 'trap', label: `trap` },
+      { id: 'advantage', label: `advantage` }
+    ];
+    var Z4_MATCH_ANS = { m1: `trap`, m2: `aware`, m3: `advantage`, m4: `impulse` };
+
+    // Zone 4B data
+    var Z4_FORMS = [
+      { id: 'f1', before: `Smart shop owners place their most (`, after: `) and popular items at eye level.`, choices: [`profit`, `profitable`], answer: `profitable` },
+      { id: 'f2', before: `These two snacks look (`, after: `), but they taste quite different.`, choices: [`similar`, `similarly`], answer: `similar` },
+      { id: 'f3', before: `The poster’s aim is to raise students’ (`, after: `) of smart shopping.`, choices: [`aware`, `awareness`], answer: `awareness` }
+    ];
+
+    // Zone 4C data
+    var Z4_SCRAMBLE_1 = { word: `FAMILIAR`, letters: [`R`, `A`, `F`, `I`, `M`, `L`, `I`, `A`], clue: `Well-known because it has often been seen: Doraemon is _____ to kids all over the world.` };
+    var Z4_SCRAMBLE_2 = { word: `CLEVER`, letters: [`E`, `V`, `R`, `C`, `L`, `E`], clue: `Showing intelligent thinking: Store owners use _____ strategies to get deeper into your pocket.` };
+
+    // Zone 5A data
+    var Z5_BLUEPRINTS = [
+      { id: 'bp1', label: `Paragraph 1 (Shelves)`, answer: `s1` },
+      { id: 'bp2', label: `Paragraph 2 (Cash Registers)`, answer: `s2` },
+      { id: 'bp3', label: `Paragraph 3 (Dining Areas)`, answer: `s3` },
+      { id: 'bp4', label: `Paragraph 4 (Conclusion)`, answer: `s4` }
+    ];
+    var Z5_BP_OPTIONS = [
+      { id: `s1`, label: `Put profitable items at eye level and toys on lower shelves.` },
+      { id: `s2`, label: `Display small, cheap items with special offers near checkout lines.` },
+      { id: `s3`, label: `Set up seating so shoppers stay longer and buy more food.` },
+      { id: `s4`, label: `Stay aware of tricks so you do not spend too much.` }
+    ];
+
+    // Zone 5B data
+    var Z5_TF = [
+      { id: 'tf1', text: `The more visible products are, the harder it is for shoppers to notice and purchase them.`, answer: `F` },
+      { id: 'tf2', text: `Studies have shown that the longer people stay inside, the more products they buy.`, answer: `T` },
+      { id: 'tf3', text: `If you remember the tricks shop owners use, you won’t have to worry about spending too much.`, answer: `T` }
+    ];
+
+    // Persistence helper
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore transient save errors
+      }
+    }
+
+    function isZoneCleared(zId) {
+      var s = appState.solved;
+      if (zId === 1) return s.z1a && s.z1b;
+      if (zId === 2) return s.z2a && s.z2b;
+      if (zId === 3) return s.z3a && s.z3b;
+      if (zId === 4) return s.z4a && s.z4b && s.z4c;
+      if (zId === 5) return s.z5a && s.z5b && s.escaped;
+      return false;
+    }
+
+    function isZoneUnlocked(zId) {
+      if (appState.freeExplore) return true;
+      if (zId === 1) return true;
+      return isZoneCleared(zId - 1);
+    }
+
+    function getSolvedLocksCount() {
+      var keys = [`z1a`, `z1b`, `z2a`, `z2b`, `z3a`, `z3b`, `z4a`, `z4b`, `z4c`, `z5a`, `z5b`];
+      var count = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (appState.solved[keys[i]]) count++;
+      }
+      return count;
+    }
+
+    function isDigitUnlocked(zId) {
+      var s = appState.solved;
+      if (zId === 1) return s.z1a && s.z1b;
+      if (zId === 2) return s.z2a && s.z2b;
+      if (zId === 3) return s.z3a && s.z3b;
+      if (zId === 4) return s.z4a && s.z4b && s.z4c;
+      if (zId === 5) return s.z5a && s.z5b;
+      return false;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Render Navigation Strip
+    function renderZoneNav() {
+      var nav = document.getElementById('zone-nav');
+      if (!nav) return;
+      var html = '';
+      for (var i = 0; i < ZONES.length; i++) {
+        var z = ZONES[i];
+        var unlocked = isZoneUnlocked(z.id);
+        var cleared = isZoneCleared(z.id);
+        var active = appState.currentZone === z.id;
+        var cls = 'zone-tab';
+        if (active) cls += ' is-active';
+        if (cleared) cls += ' is-cleared';
+        var iconName = cleared ? 'check-circle-2' : (unlocked ? 'unlock' : 'lock');
+        html += `<button type="button" class="${cls}" ${unlocked ? '' : 'disabled'} onclick="selectZone(${z.id})">
+          <div class="zone-tab__top">
+            <span>Zone ${z.id}</span>
+            <i data-lucide="${iconName}" width="16" height="16" aria-hidden="true"></i>
+          </div>
+          <div class="zone-tab__title">${z.shortTitle}</div>
+        </button>`;
+      }
+      nav.innerHTML = html;
+    }
+
+    // Render Exit Code HUD
+    function renderCodeHud() {
+      var slots = document.getElementById('code-slots');
+      if (slots) {
+        var html = '';
+        for (var i = 0; i < ZONES.length; i++) {
+          var z = ZONES[i];
+          var unlocked = isDigitUnlocked(z.id);
+          html += `<div class="code-digit ${unlocked ? 'is-unlocked' : ''}" title="${unlocked ? z.digitReason : 'Solve Zone ' + z.id + ' to reveal'}">
+            <span>${unlocked ? z.digit : '?'}</span>
+            <span class="code-digit__label">Z${z.id}</span>
+          </div>`;
+        }
+        slots.innerHTML = html;
+      }
+
+      var solvedCount = getSolvedLocksCount();
+      var pct = Math.round((solvedCount / 11) * 100);
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = pct + '%';
+
+      var sum = document.getElementById('progress-summary');
+      if (sum) {
+        if (appState.solved.escaped) {
+          sum.textContent = `11 of 11 locks solved — Store Exit Unlocked!`;
+        } else {
+          sum.textContent = `${solvedCount} of 11 locks solved. Current target: Zone ${appState.currentZone}.`;
+        }
+      }
+    }
+
+    // Render Field Manual
+    function renderFieldManual() {
+      var pContainer = document.getElementById('verbatim-passage-container');
+      if (pContainer) {
+        var html = '';
+        for (var i = 0; i < VERBATIM_PARAGRAPHS.length; i++) {
+          var p = VERBATIM_PARAGRAPHS[i];
+          var formatted = formatVerbatimWithClickableVocab(p.text);
+          html += `<div style="border-left: 3px solid var(--outline); padding-left: var(--space-sm);">
+            <div style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; text-transform: uppercase; color: var(--tertiary); margin-bottom: 2px;">${p.label}</div>
+            <p style="margin: 0;">${formatted}</p>
+          </div>`;
+        }
+        pContainer.innerHTML = html;
+      }
+
+      var searchEl = document.getElementById('vocab-search');
+      filterVocabList(searchEl ? searchEl.value : '');
+
+      var tabP = document.getElementById('tab-passage');
+      var tabV = document.getElementById('tab-vocab');
+      var panelP = document.getElementById('manual-passage-panel');
+      var panelV = document.getElementById('manual-vocab-panel');
+      if (tabP && tabV && panelP && panelV) {
+        if (appState.manualTab === 'vocab') {
+          tabP.classList.remove('btn--primary');
+          tabV.classList.add('btn--primary');
+          panelP.classList.add('hidden');
+          panelV.classList.remove('hidden');
+        } else {
+          tabV.classList.remove('btn--primary');
+          tabP.classList.add('btn--primary');
+          panelV.classList.add('hidden');
+          panelP.classList.remove('hidden');
+        }
+      }
+
+      var freeEl = document.getElementById('free-explore-toggle');
+      if (freeEl) freeEl.checked = !!appState.freeExplore;
+    }
+
+    function formatVerbatimWithClickableVocab(text) {
+      var highlights = [
+        { token: `urge`, key: `urge` },
+        { token: `strategies`, key: `strategy` },
+        { token: `strategy`, key: `strategy` },
+        { token: `visible`, key: `visible` },
+        { token: `purchase`, key: `purchase` },
+        { token: `purchases`, key: `purchase` },
+        { token: `purchasing`, key: `purchase` },
+        { token: `profitable`, key: `profitable` },
+        { token: `Similarly`, key: `similarly` },
+        { token: `aimed`, key: `aim` },
+        { token: `impulse`, key: `impulse` },
+        { token: `displayed`, key: `display` },
+        { token: `offers`, key: `offer` },
+        { token: `customers`, key: `customer` },
+        { token: `advantage`, key: `advantage` },
+        { token: `Eventually`, key: `eventually` },
+        { token: `traps`, key: `trap` },
+        { token: `aware`, key: `aware` },
+        { token: `clever`, key: `clever` }
+      ];
+      var result = text;
+      // Replace whole words carefully using a single pass regex
+      var pattern = /\b(urge|strategies|strategy|visible|purchasing|purchases|purchase|profitable|Similarly|aimed|impulse|displayed|offers|customers|advantage|Eventually|traps|aware|clever)\b/g;
+      return result.replace(pattern, function(matched) {
+        var foundKey = matched.toLowerCase();
+        for (var i = 0; i < highlights.length; i++) {
+          if (highlights[i].token === matched) {
+            foundKey = highlights[i].key;
+            break;
+          }
+        }
+        return `<button type="button" class="vocab-pill-btn" onclick="showInlineVocab('${foundKey}')">${matched}</button>`;
+      });
+    }
+
+    function showInlineVocab(wordKey) {
+      var card = document.getElementById('inline-vocab-card');
+      if (!card) return;
+      var entry = null;
+      for (var i = 0; i < WORDS_FOR_PRODUCTION.length; i++) {
+        if (WORDS_FOR_PRODUCTION[i].word === wordKey) {
+          entry = WORDS_FOR_PRODUCTION[i];
+          break;
+        }
+      }
+      if (!entry) return;
+      card.classList.remove('hidden');
+      card.innerHTML = `<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <strong>${entry.word} <span style="font-weight: 400;">(${entry.pos})</span></strong>
+          <button type="button" class="btn btn--sm" style="min-height: 32px; padding: 2px 8px;" onclick="hideInlineVocab()">Close</button>
+        </div>
+        <div style="font-size: 0.875rem; margin-top: 4px;">${entry.def}</div>`;
+    }
+
+    function hideInlineVocab() {
+      var card = document.getElementById('inline-vocab-card');
+      if (card) card.classList.add('hidden');
+    }
+
+    function filterVocabList(query) {
+      var list = document.getElementById('vocab-list');
+      if (!list) return;
+      var q = (query || '').trim().toLowerCase();
+      var html = '';
+      var count = 0;
+      for (var i = 0; i < WORDS_FOR_PRODUCTION.length; i++) {
+        var w = WORDS_FOR_PRODUCTION[i];
+        if (q && w.word.toLowerCase().indexOf(q) === -1 && w.def.toLowerCase().indexOf(q) === -1) {
+          continue;
+        }
+        count++;
+        html += `<div class="vocab-entry">
+          <div class="vocab-entry__head">
+            <span>${w.word}</span>
+            <span class="vocab-entry__pos">${w.pos}</span>
+          </div>
+          <div style="font-size: 0.875rem; margin-top: 2px;">${w.def}</div>
+          <div class="vocab-entry__ex">“${w.ex}”</div>
+        </div>`;
+      }
+      if (count === 0) {
+        html = `<div class="vocab-entry">No matching words found. Clear the search box to see all 17 Words for Production.</div>`;
+      }
+      list.innerHTML = html;
+    }
+
+    // Render Active Zone
+    function renderStage() {
+      var stage = document.getElementById('zone-stage');
+      if (!stage) return;
+      var zId = appState.currentZone;
+      if (zId === 1) stage.innerHTML = buildZone1Html();
+      else if (zId === 2) stage.innerHTML = buildZone2Html();
+      else if (zId === 3) stage.innerHTML = buildZone3Html();
+      else if (zId === 4) stage.innerHTML = buildZone4Html();
+      else if (zId === 5) stage.innerHTML = buildZone5Html();
+      refreshIcons();
+    }
+
+    // --- ZONE 1 HTML ---
+    function buildZone1Html() {
+      var s = appState.solved;
+      var trayHtml = '';
+      for (var i = 0; i < Z1_ITEMS.length; i++) {
+        var item = Z1_ITEMS[i];
+        var placedWhere = appState.shelfPlacement[item.id];
+        if (placedWhere) continue;
+        var isSel = appState.shelfSelected === item.id;
+        trayHtml += `<button type="button" class="tray-item ${isSel ? 'is-selected' : ''}" onclick="selectShelfItem('${item.id}')">
+          <span class="tray-item__name">${item.name}</span>
+          <span class="tray-item__clue">${item.clue}</span>
+        </button>`;
+      }
+      if (!trayHtml) {
+        trayHtml = `<div style="padding: var(--space-sm); border: var(--border-medium); background: var(--surface-container); font-size: 0.875rem;">All items placed on shelves. Click any placed tag to move it back.</div>`;
+      }
+
+      var eyeChips = buildShelfChips('eye');
+      var lowerChips = buildShelfChips('lower');
+
+      // Zone 1B Cloze HTML
+      var slots = appState.clozeSlots;
+      function slotBtn(idx) {
+        var val = slots[idx];
+        var isActive = appState.clozeActiveSlot === idx;
+        var cls = 'cloze-slot';
+        if (isActive) cls += ' is-active';
+        if (val) cls += ' is-filled';
+        return `<button type="button" class="${cls}" onclick="clickClozeSlot(${idx})">${val ? val : '[' + (idx + 1) + ']'}</button>`;
+      }
+
+      var usedWords = {};
+      for (var k = 0; k < slots.length; k++) {
+        if (slots[k]) usedWords[slots[k]] = true;
+      }
+      var bankHtml = '';
+      for (var b = 0; b < Z1_CLOZE_BANK.length; b++) {
+        var w = Z1_CLOZE_BANK[b];
+        bankHtml += `<button type="button" class="word-tile" ${usedWords[w] ? 'disabled' : ''} onclick="pickClozeWord('${w}')">${w}</button>`;
+      }
+
+      var zone1Cleared = isZoneCleared(1);
+
+      return `<div class="block section-open section-open--blue">
+        <div class="kicker kicker--blue">Zone 1 // Strategy 1</div>
+        <h2>The Shelf Blueprint</h2>
+
+        <div class="memo-box">
+          <div class="memo-box__label">
+            <i data-lucide="file-text" width="16" height="16" aria-hidden="true"></i>
+            Store Manager’s Shelf Rule (Verbatim Reading)
+          </div>
+          <p>
+            “Therefore, smart shop owners usually place their most profitable and popular items at the average shopper’s eye level to make sure that those items are most likely to be seen. Similarly, products that are aimed at children, such as toys, are placed on lower shelves so that younger shoppers will surely see them.”
+          </p>
+        </div>
+
+        <!-- Challenge 1A -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 1A: Arrange the Store Shelf</h3>
+            <span class="status-badge ${s.z1a ? 'is-solved' : ''}">${s.z1a ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Step 1: Click a product on the left. Step 2: Click the right shelf level on the right.</p>
+          <div class="shelf-workspace">
+            <div class="item-tray">
+              <span class="input-label">Products to Place</span>
+              ${trayHtml}
+            </div>
+            <div class="shelf-rack">
+              <div class="shelf-tier" role="button" tabindex="0" onclick="placeOnShelf('eye')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();placeOnShelf('eye');}">
+                <div class="shelf-tier__label">
+                  <span>Average Shopper’s Eye Level</span>
+                  <i data-lucide="eye" width="16" height="16" aria-hidden="true"></i>
+                </div>
+                <div class="shelf-placed-list">${eyeChips}</div>
+              </div>
+              <div class="shelf-tier" role="button" tabindex="0" onclick="placeOnShelf('lower')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();placeOnShelf('lower');}">
+                <div class="shelf-tier__label">
+                  <span>Lower Shelves (Children’s Height)</span>
+                  <i data-lucide="arrow-down" width="16" height="16" aria-hidden="true"></i>
+                </div>
+                <div class="shelf-placed-list">${lowerChips}</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn--primary" onclick="checkZone1A()">Verify Shelf Layout</button>
+          </div>
+          <div id="fb-z1a" class="feedback ${s.z1a ? 'is-visible feedback--ok' : ''}">
+            ${s.z1a ? 'Lock 1A unlocked! Profitable and popular items go at eye level; products aimed at children go on lower shelves.' : ''}
+          </div>
+        </div>
+
+        <!-- Challenge 1B -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 1B: Repair the Verbatim Passage</h3>
+            <span class="status-badge ${s.z1b ? 'is-solved' : ''}">${s.z1b ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Select a blank slot [1]–[6], then tap the correct Word for Production from the bank (1 extra word is a decoy).</p>
+          <div class="cloze-passage">
+            There’s no need to be embarrassed if you’ve experienced this sudden ${slotBtn(0)} to shop.
+            Convenience stores use certain ${slotBtn(1)} to make you feel this way.
+            One of these strategies is to follow the “eye level is buy level” rule.
+            The more ${slotBtn(2)} the products are, the easier it is for shoppers to notice and ${slotBtn(3)} them.
+            Therefore, smart shop owners usually place their most ${slotBtn(4)} and popular items at the average shopper’s eye level to make sure that those items are most likely to be seen.
+            Similarly, products that are ${slotBtn(5)} at children, such as toys, are placed on lower shelves so that younger shoppers will surely see them.
+          </div>
+          <span class="input-label" style="display: block; margin-bottom: var(--space-xs);">Word Bank (Words for Production)</span>
+          <div class="word-bank-row">${bankHtml}</div>
+          <button type="button" class="btn btn--primary" onclick="checkZone1B()">Check Passage Lock</button>
+          <div id="fb-z1b" class="feedback ${s.z1b ? 'is-visible feedback--ok' : ''}">
+            ${s.z1b ? 'Lock 1B unlocked! Every word of Paragraph 1 is restored.' : ''}
+          </div>
+        </div>
+
+        ${zone1Cleared ? `<div class="block block--yellow" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <strong>ZONE 1 CLEARED!</strong> Digit #1 revealed: <strong>3</strong> (3 marketing strategies).
+          </div>
+          <button type="button" class="btn" onclick="selectZone(2)">Enter Zone 2</button>
+        </div>` : ''}
+      </div>`;
+    }
+
+    function buildShelfChips(tier) {
+      var html = '';
+      for (var i = 0; i < Z1_ITEMS.length; i++) {
+        var item = Z1_ITEMS[i];
+        if (appState.shelfPlacement[item.id] === tier) {
+          html += `<button type="button" class="placed-chip" onclick="event.stopPropagation(); removeShelfItem('${item.id}')">
+            ${item.name} ×
+          </button>`;
+        }
+      }
+      if (!html) {
+        html = `<span style="font-size: 0.8rem; color: var(--on-surface-variant);">Click here to place selected product</span>`;
+      }
+      return html;
+    }
+
+    // --- ZONE 2 HTML ---
+    function buildZone2Html() {
+      var s = appState.solved;
+      var sorterHtml = '';
+      for (var i = 0; i < Z2_SORTER_ITEMS.length; i++) {
+        var it = Z2_SORTER_ITEMS[i];
+        var pick = appState.sorterPicks[it.id];
+        sorterHtml += `<div class="sorter-row">
+          <div>${it.text}</div>
+          <div class="toggle-pair">
+            <button type="button" class="choice-btn ${pick === 'yes' ? 'is-picked' : ''}" onclick="pickSorter('${it.id}', 'yes')">Impulse Trap</button>
+            <button type="button" class="choice-btn ${pick === 'no' ? 'is-picked' : ''}" onclick="pickSorter('${it.id}', 'no')">Not Strategy 2</button>
+          </div>
+        </div>`;
+      }
+
+      var receiptHtml = '';
+      for (var r = 0; r < Z2_RECEIPTS.length; r++) {
+        var rec = Z2_RECEIPTS[r];
+        var cur = appState.receiptPicks[rec.id];
+        var opts = `<option value="">-- choose word --</option>`;
+        for (var o = 0; o < rec.options.length; o++) {
+          var op = rec.options[o];
+          opts += `<option value="${op}" ${cur === op ? 'selected' : ''}>${op}</option>`;
+        }
+        receiptHtml += `<div class="input-group" style="border-bottom: 1px solid var(--outline-variant); padding-bottom: var(--space-sm);">
+          <label for="rec-${rec.id}" class="input-label">Receipt Clue ${r + 1}</label>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); line-height: 1.8;">
+            <span>${rec.before}</span>
+            <select id="rec-${rec.id}" class="bauhaus-select" onchange="pickReceipt('${rec.id}', this.value)">${opts}</select>
+            <span>${rec.after}</span>
+          </div>
+        </div>`;
+      }
+
+      var cleared = isZoneCleared(2);
+
+      return `<div class="block section-open section-open--red">
+        <div class="kicker">Zone 2 // Strategy 2</div>
+        <h2>The Cash Register Trap</h2>
+
+        <div class="memo-box">
+          <div class="memo-box__label">
+            <i data-lucide="shopping-basket" width="16" height="16" aria-hidden="true"></i>
+            Cashier Security Memo (Verbatim Reading)
+          </div>
+          <p>
+            “${VERBATIM_PARAGRAPHS[1].text}”
+          </p>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 2A: Checkout Scanner Sorter</h3>
+            <span class="status-badge ${s.z2a ? 'is-solved' : ''}">${s.z2a ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Sort each item: is it part of Strategy 2 (promoting impulse purchases at cash registers) or not?</p>
+          <div class="sorter-list">${sorterHtml}</div>
+          <button type="button" class="btn btn--primary" onclick="checkZone2A()">Scan Items</button>
+          <div id="fb-z2a" class="feedback ${s.z2a ? 'is-visible feedback--ok' : ''}">
+            ${s.z2a ? 'Lock 2A unlocked! Small, cheap items with special offers near cash registers promote impulse purchases.' : ''}
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 2B: Receipt Word Decoder</h3>
+            <span class="status-badge ${s.z2b ? 'is-solved' : ''}">${s.z2b ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Choose the Word for Production that completes each printed receipt.</p>
+          ${receiptHtml}
+          <button type="button" class="btn btn--primary" onclick="checkZone2B()">Print & Verify Receipt</button>
+          <div id="fb-z2b" class="feedback ${s.z2b ? 'is-visible feedback--ok' : ''}">
+            ${s.z2b ? 'Lock 2B unlocked! You mastered display, offer, impulse, and customer.' : ''}
+          </div>
+        </div>
+
+        ${cleared ? `<div class="block block--yellow" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <strong>ZONE 2 CLEARED!</strong> Digit #2 revealed: <strong>1</strong> (“Buy 1, get 1 free”).
+          </div>
+          <button type="button" class="btn" onclick="selectZone(3)">Enter Zone 3</button>
+        </div>` : ''}
+      </div>`;
+    }
+
+    // --- ZONE 3 HTML ---
+    function buildZone3Html() {
+      var s = appState.solved;
+      var seqHtml = '';
+      for (var i = 0; i < appState.seqOrder.length; i++) {
+        var evIdx = appState.seqOrder[i];
+        var ev = Z3_EVENTS[evIdx];
+        seqHtml += `<div class="seq-item">
+          <span class="seq-num">${i + 1}</span>
+          <span>${ev.text}</span>
+          <div class="seq-controls">
+            <button type="button" class="btn btn--sm" aria-label="Move step ${i + 1} up" ${i === 0 ? 'disabled' : ''} onclick="moveSeq(${i}, -1)">
+              <i data-lucide="arrow-up" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn--sm" aria-label="Move step ${i + 1} down" ${i === appState.seqOrder.length - 1 ? 'disabled' : ''} onclick="moveSeq(${i}, 1)">
+              <i data-lucide="arrow-down" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>`;
+      }
+
+      var swapHtml = '';
+      for (var k = 0; k < Z3_SWAPS.length; k++) {
+        var sw = Z3_SWAPS[k];
+        var cur = appState.swapPicks[sw.id];
+        var btns = '';
+        for (var o = 0; o < sw.options.length; o++) {
+          var op = sw.options[o];
+          btns += `<button type="button" class="choice-btn ${cur === op ? 'is-picked' : ''}" onclick="pickSwap('${sw.id}', '${op}')">${op}</button>`;
+        }
+        swapHtml += `<div class="swap-card">
+          <div style="margin-bottom: var(--space-sm);">
+            ${sw.before} <span class="wrong-word">${sw.wrong}</span> ${sw.after}
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs);">${btns}</div>
+        </div>`;
+      }
+
+      var cleared = isZoneCleared(3);
+
+      return `<div class="block section-open section-open--yellow">
+        <div class="kicker kicker--yellow">Zone 3 // Strategy 3</div>
+        <h2>The Midnight Dining Area</h2>
+
+        <div class="memo-box">
+          <div class="memo-box__label">
+            <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+            Dining Area Security Log (Verbatim Reading)
+          </div>
+          <p>“${VERBATIM_PARAGRAPHS[2].text}”</p>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 3A: Reconstruct the Timeline</h3>
+            <span class="status-badge ${s.z3a ? 'is-solved' : ''}">${s.z3a ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Use the Up/Down arrows to put the 4 steps of Strategy 3 in the exact order they happen.</p>
+          <div class="seq-list">${seqHtml}</div>
+          <button type="button" class="btn btn--primary" onclick="checkZone3A()">Verify Timeline Order</button>
+          <div id="fb-z3a" class="feedback ${s.z3a ? 'is-visible feedback--ok' : ''}">
+            ${s.z3a ? 'Lock 3A unlocked! Seating -> beverage -> hungry over time -> eventually buying more food.' : ''}
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 3B: Fix the Corrupted Tablet Log</h3>
+            <span class="status-badge ${s.z3b ? 'is-solved' : ''}">${s.z3b ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Each sentence has one crossed-out wrong word. Tap the correct Word for Production to repair it.</p>
+          ${swapHtml}
+          <button type="button" class="btn btn--primary" onclick="checkZone3B()">Repair Tablet Log</button>
+          <div id="fb-z3b" class="feedback ${s.z3b ? 'is-visible feedback--ok' : ''}">
+            ${s.z3b ? 'Lock 3B unlocked! Advantage, eventually, and similarly are restored.' : ''}
+          </div>
+        </div>
+
+        ${cleared ? `<div class="block block--yellow" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <strong>ZONE 3 CLEARED!</strong> Digit #3 revealed: <strong>4</strong> (4 steps in the dining trap).
+          </div>
+          <button type="button" class="btn" onclick="selectZone(4)">Enter Zone 4</button>
+        </div>` : ''}
+      </div>`;
+    }
+
+    // --- ZONE 4 HTML ---
+    function buildZone4Html() {
+      var s = appState.solved;
+
+      // 4A Matching
+      var leftHtml = '';
+      for (var i = 0; i < Z4_LEFT.length; i++) {
+        var l = Z4_LEFT[i];
+        var pairedRight = appState.matchPairs[l.id];
+        var isSel = appState.matchSelectedLeft === l.id;
+        leftHtml += `<button type="button" class="match-card ${isSel ? 'is-selected' : ''} ${pairedRight ? 'is-matched' : ''}" onclick="selectMatchLeft('${l.id}')">
+          ${l.label} ${pairedRight ? '→ [' + pairedRight + ']' : ''}
+        </button>`;
+      }
+      var rightHtml = '';
+      for (var j = 0; j < Z4_RIGHT.length; j++) {
+        var r = Z4_RIGHT[j];
+        rightHtml += `<button type="button" class="match-card" onclick="selectMatchRight('${r.id}')">
+          ${r.label}
+        </button>`;
+      }
+
+      // 4B Word forms
+      var formsHtml = '';
+      for (var f = 0; f < Z4_FORMS.length; f++) {
+        var fm = Z4_FORMS[f];
+        var cur = appState.formPicks[fm.id];
+        formsHtml += `<div class="swap-card">
+          <div style="margin-bottom: var(--space-sm);">${fm.before} <strong>___</strong> ${fm.after}</div>
+          <div class="toggle-pair">
+            <button type="button" class="choice-btn ${cur === fm.choices[0] ? 'is-picked' : ''}" onclick="pickForm('${fm.id}', '${fm.choices[0]}')">${fm.choices[0]}</button>
+            <button type="button" class="choice-btn ${cur === fm.choices[1] ? 'is-picked' : ''}" onclick="pickForm('${fm.id}', '${fm.choices[1]}')">${fm.choices[1]}</button>
+          </div>
+        </div>`;
+      }
+
+      // 4C Letter tiles
+      var t1AnsHtml = buildTileAnswerHtml(Z4_SCRAMBLE_1, appState.tile1Picked, 1);
+      var t1BankHtml = buildTileBankHtml(Z4_SCRAMBLE_1, appState.tile1Picked, 1);
+      var t2AnsHtml = buildTileAnswerHtml(Z4_SCRAMBLE_2, appState.tile2Picked, 2);
+      var t2BankHtml = buildTileBankHtml(Z4_SCRAMBLE_2, appState.tile2Picked, 2);
+
+      var cleared = isZoneCleared(4);
+
+      return `<div class="block section-open section-open--black">
+        <div class="kicker">Zone 4 // Words for Production</div>
+        <h2>The Word-Safe Combination</h2>
+
+        <!-- 4A -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 4A: Collocation Pairer</h3>
+            <span class="status-badge ${s.z4a ? 'is-solved' : ''}">${s.z4a ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Click a phrase on the left, then click the matching Word for Production on the right.</p>
+          <div class="match-grid">
+            <div class="match-col">${leftHtml}</div>
+            <div class="match-col">${rightHtml}</div>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn--primary" onclick="checkZone4A()">Verify Pairs</button>
+            <button type="button" class="btn" onclick="clearZone4A()">Clear Pairs</button>
+          </div>
+          <div id="fb-z4a" class="feedback ${s.z4a ? 'is-visible feedback--ok' : ''}">
+            ${s.z4a ? 'Lock 4A unlocked! Great job with textbook phrases.' : ''}
+          </div>
+        </div>
+
+        <!-- 4B -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 4B: Word Family Switchboard</h3>
+            <span class="status-badge ${s.z4b ? 'is-solved' : ''}">${s.z4b ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Pick the correct form (noun, adjective, or adverb) for each sentence.</p>
+          ${formsHtml}
+          <button type="button" class="btn btn--primary" onclick="checkZone4B()">Check Word Forms</button>
+          <div id="fb-z4b" class="feedback ${s.z4b ? 'is-visible feedback--ok' : ''}">
+            ${s.z4b ? 'Lock 4B unlocked! Profitable (adj.), similar (adj.), and awareness (n.) fit perfectly.' : ''}
+          </div>
+        </div>
+
+        <!-- 4C -->
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 4C: Letter-Tile Code Breaker</h3>
+            <span class="status-badge ${s.z4c ? 'is-solved' : ''}">${s.z4c ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Tap letter tiles to spell the two secret Words for Production.</p>
+
+          <div style="margin-bottom: var(--space-md);">
+            <div class="input-label">Word 1 Clue: ${Z4_SCRAMBLE_1.clue}</div>
+            <div class="tile-answer-bar">${t1AnsHtml}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+              ${t1BankHtml}
+              <button type="button" class="btn btn--sm" onclick="clearTiles(1)">Clear</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--space-md);">
+            <div class="input-label">Word 2 Clue: ${Z4_SCRAMBLE_2.clue}</div>
+            <div class="tile-answer-bar">${t2AnsHtml}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+              ${t2BankHtml}
+              <button type="button" class="btn btn--sm" onclick="clearTiles(2)">Clear</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--primary" onclick="checkZone4C()">Crack Word Safe</button>
+          <div id="fb-z4c" class="feedback ${s.z4c ? 'is-visible feedback--ok' : ''}">
+            ${s.z4c ? 'Lock 4C unlocked! FAMILIAR and CLEVER cracked the safe.' : ''}
+          </div>
+        </div>
+
+        ${cleared ? `<div class="block block--yellow" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <strong>ZONE 4 CLEARED!</strong> Digit #4 revealed: <strong>6</strong> (6 letters in C-L-E-V-E-R).
+          </div>
+          <button type="button" class="btn" onclick="selectZone(5)">Approach Final Exit Door</button>
+        </div>` : ''}
+      </div>`;
+    }
+
+    function buildTileAnswerHtml(cfg, pickedIndices, which) {
+      if (!pickedIndices || pickedIndices.length === 0) {
+        return `<span style="font-size: 0.85rem; color: var(--on-surface-variant);">Tap letters below to spell the ${cfg.word.length}-letter word</span>`;
+      }
+      var html = '';
+      for (var i = 0; i < pickedIndices.length; i++) {
+        var idx = pickedIndices[i];
+        html += `<button type="button" class="letter-tile" onclick="removeTile(${which}, ${i})">${cfg.letters[idx]}</button>`;
+      }
+      return html;
+    }
+
+    function buildTileBankHtml(cfg, pickedIndices, which) {
+      var used = {};
+      for (var i = 0; i < pickedIndices.length; i++) {
+        used[pickedIndices[i]] = true;
+      }
+      var html = '';
+      for (var j = 0; j < cfg.letters.length; j++) {
+        html += `<button type="button" class="letter-tile letter-tile--bank" ${used[j] ? 'disabled' : ''} onclick="pickTile(${which}, ${j})">${cfg.letters[j]}</button>`;
+      }
+      return html;
+    }
+
+    // --- ZONE 5 HTML ---
+    function buildZone5Html() {
+      var s = appState.solved;
+
+      var bpHtml = '';
+      for (var i = 0; i < Z5_BLUEPRINTS.length; i++) {
+        var bp = Z5_BLUEPRINTS[i];
+        var cur = appState.bpPicks[bp.id];
+        var opts = `<option value="">-- select paragraph main idea --</option>`;
+        for (var o = 0; o < Z5_BP_OPTIONS.length; o++) {
+          var op = Z5_BP_OPTIONS[o];
+          opts += `<option value="${op.id}" ${cur === op.id ? 'selected' : ''}>${op.label}</option>`;
+        }
+        bpHtml += `<div class="input-group">
+          <label for="bp-${bp.id}" class="input-label">${bp.label}</label>
+          <select id="bp-${bp.id}" class="bauhaus-select" onchange="pickBlueprint('${bp.id}', this.value)">${opts}</select>
+        </div>`;
+      }
+
+      var tfHtml = '';
+      for (var t = 0; t < Z5_TF.length; t++) {
+        var item = Z5_TF[t];
+        var pick = appState.tfPicks[item.id];
+        tfHtml += `<div class="sorter-row">
+          <div>${item.text}</div>
+          <div class="toggle-pair">
+            <button type="button" class="choice-btn ${pick === 'T' ? 'is-picked' : ''}" onclick="pickTF('${item.id}', 'T')">True</button>
+            <button type="button" class="choice-btn ${pick === 'F' ? 'is-picked' : ''}" onclick="pickTF('${item.id}', 'F')">False</button>
+          </div>
+        </div>`;
+      }
+
+      var keypadReady = s.z5a && s.z5b;
+      var codeStr = (appState.keypadInput || '').padEnd(5, '_').split('').join(' ');
+
+      var escapeHtml = '';
+      if (s.escaped) {
+        escapeHtml = `<div class="block block--yellow" style="margin-top: var(--space-lg);">
+          <div class="kicker">Mission Accomplished</div>
+          <h2 style="margin-top: var(--space-xs);">SHUTTERS OPEN — YOU ESCAPED!</h2>
+          <p>
+            You cracked all 11 locks across the 5 store zones using the verbatim Reading Selection and all 17 Words for Production.
+            Remember the author’s final advice: <em>“If you can always remember the tricks that shop owners use, you won’t have to worry about spending too much!”</em>
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-sm); margin-block: var(--space-md);">
+            <div style="border: var(--border-medium); background: var(--background); padding: var(--space-sm);">
+              <div class="input-label">Locks Cleared</div>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.75rem;">11 / 11</div>
+            </div>
+            <div style="border: var(--border-medium); background: var(--background); padding: var(--space-sm);">
+              <div class="input-label">Hints Used</div>
+              <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.75rem;">${appState.hintsUsedCount}</div>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="pledge-input" class="input-label">Your Smart Shopper Habit (Optional Note)</label>
+            <input type="text" id="pledge-input" class="text-input" value="${escapeAttr(appState.pledgeText)}" placeholder="Next time I visit a convenience store, I will..." oninput="updatePledge(this.value)">
+          </div>
+          <button type="button" class="btn btn--blue" onclick="downloadEscapeReport()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            Download Escape Certificate (.txt)
+          </button>
+        </div>`;
+      }
+
+      return `<div class="block section-open section-open--blue">
+        <div class="kicker kicker--blue">Zone 5 // Final Exit</div>
+        <h2>The Final Exit Door</h2>
+
+        <div class="memo-box">
+          <div class="memo-box__label">
+            <i data-lucide="shield-alert" width="16" height="16" aria-hidden="true"></i>
+            Exit Door Warning (Verbatim Reading)
+          </div>
+          <p>“${VERBATIM_PARAGRAPHS[3].text}”</p>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 5A: Store Blueprint Summary</h3>
+            <span class="status-badge ${s.z5a ? 'is-solved' : ''}">${s.z5a ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Match each paragraph from the Reading Selection to its main idea.</p>
+          ${bpHtml}
+          <button type="button" class="btn btn--primary" onclick="checkZone5A()">Verify Store Map</button>
+          <div id="fb-z5a" class="feedback ${s.z5a ? 'is-visible feedback--ok' : ''}">
+            ${s.z5a ? 'Lock 5A unlocked! You mapped the whole passage.' : ''}
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Lock 5B: Evidence Verifier (True / False)</h3>
+            <span class="status-badge ${s.z5b ? 'is-solved' : ''}">${s.z5b ? 'Unlocked' : 'Locked'}</span>
+          </div>
+          <p style="margin-top: 0;">Check the Field Manual and mark each statement True or False.</p>
+          <div class="sorter-list">${tfHtml}</div>
+          <button type="button" class="btn btn--primary" onclick="checkZone5B()">Verify Evidence</button>
+          <div id="fb-z5b" class="feedback ${s.z5b ? 'is-visible feedback--ok' : ''}">
+            ${s.z5b ? 'Lock 5B unlocked! Digit #5 revealed: 0 (0 traps can fool you when you stay aware!).' : ''}
+          </div>
+        </div>
+
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <h3>Final Lock: 5-Digit Exit Keypad</h3>
+            <span class="status-badge ${s.escaped ? 'is-solved' : ''}">${s.escaped ? 'Door Open' : (keypadReady ? 'Ready for Code' : 'Solve 5A & 5B First')}</span>
+          </div>
+          <div class="keypad-wrap">
+            <div>
+              <p style="margin-top: 0;">
+                Look at the 5 digits in your <strong>Master Exit Code</strong> box (Zones 1 to 5). Enter the 5-digit code on the keypad to open the shutters!
+              </p>
+              <div class="keypad-display" aria-label="Entered code">${codeStr}</div>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn--primary" ${keypadReady ? '' : 'disabled'} onclick="submitKeypad()">Unlock Exit Door</button>
+                <button type="button" class="btn" onclick="clearKeypad()">Clear</button>
+              </div>
+              <div id="fb-z5c" class="feedback"></div>
+            </div>
+            <div class="keypad-grid">
+              ${buildKeypadButtons(keypadReady)}
+            </div>
+          </div>
+        </div>
+
+        ${escapeHtml}
+      </div>`;
+    }
+
+    function buildKeypadButtons(enabled) {
+      var keys = [`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `0`];
+      var html = '';
+      for (var i = 0; i < keys.length; i++) {
+        html += `<button type="button" class="btn" ${enabled ? '' : 'disabled'} onclick="pressKeypad('${keys[i]}')">${keys[i]}</button>`;
+      }
+      html += `<button type="button" class="btn" ${enabled ? '' : 'disabled'} onclick="backspaceKeypad()" style="grid-column: span 2;">Backspace</button>`;
+      return html;
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function setFeedback(id, ok, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'feedback is-visible ' + (ok ? 'feedback--ok' : 'feedback--err');
+      el.textContent = msg;
+    }
+
+    // --- INTERACTION HANDLERS (Top-level hoisted functions) ---
+    function selectZone(zId) {
+      if (!isZoneUnlocked(zId)) return;
+      appState.currentZone = zId;
+      var hintEl = document.getElementById('hint-text');
+      if (hintEl) {
+        hintEl.textContent = `Need help? Tap the button below to get a clue for Zone ${zId}.`;
+      }
+      renderZoneNav();
+      renderCodeHud();
+      renderStage();
+      saveState();
+    }
+
+    function switchManualTab(tab) {
+      appState.manualTab = tab;
+      renderFieldManual();
+      saveState();
+    }
+
+    function toggleFreeExplore(checked) {
+      appState.freeExplore = !!checked;
+      renderZoneNav();
+      saveState();
+    }
+
+    function showNextHint() {
+      var zId = appState.currentZone;
+      var hints = ZONE_HINTS[zId] || [];
+      var idx = appState.hintIndex[zId] || 0;
+      var hintText = hints[idx % hints.length];
+      var hintEl = document.getElementById('hint-text');
+      if (hintEl) hintEl.textContent = hintText;
+      appState.hintIndex[zId] = (idx + 1) % hints.length;
+      appState.hintsUsedCount += 1;
+      saveState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> Reset Escape Game`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      appState = createDefaultState();
+      renderAll();
+      saveState();
+    }
+
+    // Zone 1 handlers
+    function selectShelfItem(id) {
+      appState.shelfSelected = (appState.shelfSelected === id) ? null : id;
+      renderStage();
+      saveState();
+    }
+
+    function placeOnShelf(tier) {
+      if (!appState.shelfSelected) {
+        setFeedback('fb-z1a', false, `First click a product on the left (or click a placed tag to move it), then click a shelf.`);
+        return;
+      }
+      appState.shelfPlacement[appState.shelfSelected] = tier;
+      appState.shelfSelected = null;
+      // Auto-select next unplaced item if any
+      for (var i = 0; i < Z1_ITEMS.length; i++) {
+        if (!appState.shelfPlacement[Z1_ITEMS[i].id]) {
+          appState.shelfSelected = Z1_ITEMS[i].id;
+          break;
+        }
+      }
+      renderStage();
+      saveState();
+    }
+
+    function removeShelfItem(id) {
+      appState.shelfPlacement[id] = null;
+      appState.shelfSelected = id;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone1A() {
+      for (var i = 0; i < Z1_ITEMS.length; i++) {
+        var it = Z1_ITEMS[i];
+        if (!appState.shelfPlacement[it.id]) {
+          setFeedback('fb-z1a', false, `Place all 3 products on the shelves first before verifying.`);
+          return;
+        }
+        if (appState.shelfPlacement[it.id] !== it.answer) {
+          setFeedback('fb-z1a', false, `Check "${it.name}" again: ${it.clue}. Compare with the Shelf Rule memo above.`);
+          return;
+        }
+      }
+      appState.solved.z1a = true;
+      renderAll();
+      saveState();
+    }
+
+    function clickClozeSlot(idx) {
+      if (appState.clozeSlots[idx]) {
+        appState.clozeSlots[idx] = null;
+      }
+      appState.clozeActiveSlot = idx;
+      renderStage();
+      saveState();
+    }
+
+    function pickClozeWord(word) {
+      var target = appState.clozeActiveSlot;
+      if (target === null || target === undefined || target < 0 || target > 5) target = 0;
+      appState.clozeSlots[target] = word;
+      // Advance to next empty slot
+      var nextEmpty = -1;
+      for (var i = 0; i < 6; i++) {
+        var checkIdx = (target + 1 + i) % 6;
+        if (!appState.clozeSlots[checkIdx]) {
+          nextEmpty = checkIdx;
+          break;
+        }
+      }
+      if (nextEmpty !== -1) appState.clozeActiveSlot = nextEmpty;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone1B() {
+      for (var i = 0; i < Z1_CLOZE_ANSWERS.length; i++) {
+        if (!appState.clozeSlots[i]) {
+          setFeedback('fb-z1b', false, `Fill in all 6 blanks first! Blank [${i + 1}] is empty.`);
+          return;
+        }
+        if (appState.clozeSlots[i] !== Z1_CLOZE_ANSWERS[i]) {
+          setFeedback('fb-z1b', false, `Blank [${i + 1}] (“${appState.clozeSlots[i]}”) does not match Paragraph 1. Check the Field Manual on the right!`);
+          return;
+        }
+      }
+      appState.solved.z1b = true;
+      renderAll();
+      saveState();
+    }
+
+    // Zone 2 handlers
+    function pickSorter(id, val) {
+      appState.sorterPicks[id] = val;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone2A() {
+      for (var i = 0; i < Z2_SORTER_ITEMS.length; i++) {
+        var it = Z2_SORTER_ITEMS[i];
+        if (!appState.sorterPicks[it.id]) {
+          setFeedback('fb-z2a', false, `Choose “Impulse Trap” or “Not Strategy 2” for all 4 items.`);
+          return;
+        }
+        if (appState.sorterPicks[it.id] !== it.answer) {
+          setFeedback('fb-z2a', false, `Check item ${i + 1}: Strategy 2 specifically puts small, cheap items with special offers near cash registers.`);
+          return;
+        }
+      }
+      appState.solved.z2a = true;
+      renderAll();
+      saveState();
+    }
+
+    function pickReceipt(id, val) {
+      appState.receiptPicks[id] = val;
+      saveState();
+    }
+
+    function checkZone2B() {
+      for (var i = 0; i < Z2_RECEIPTS.length; i++) {
+        var rec = Z2_RECEIPTS[i];
+        if (!appState.receiptPicks[rec.id]) {
+          setFeedback('fb-z2b', false, `Select a word for Receipt Clue ${i + 1}.`);
+          return;
+        }
+        if (appState.receiptPicks[rec.id] !== rec.answer) {
+          setFeedback('fb-z2b', false, `Receipt Clue ${i + 1} needs a different word. Check “17 Words” in the Field Manual!`);
+          return;
+        }
+      }
+      appState.solved.z2b = true;
+      renderAll();
+      saveState();
+    }
+
+    // Zone 3 handlers
+    function moveSeq(pos, dir) {
+      var target = pos + dir;
+      if (target < 0 || target >= appState.seqOrder.length) return;
+      var tmp = appState.seqOrder[pos];
+      appState.seqOrder[pos] = appState.seqOrder[target];
+      appState.seqOrder[target] = tmp;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone3A() {
+      var ord = appState.seqOrder;
+      if (ord[0] === 0 && ord[1] === 1 && ord[2] === 2 && ord[3] === 3) {
+        appState.solved.z3a = true;
+        renderAll();
+        saveState();
+      } else {
+        setFeedback('fb-z3a', false, `Not quite in order yet! Look at Paragraph 3: shops set up seating -> start off with a beverage -> grow hungry over time -> eventually buy dinners.`);
+      }
+    }
+
+    function pickSwap(id, val) {
+      appState.swapPicks[id] = val;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone3B() {
+      for (var i = 0; i < Z3_SWAPS.length; i++) {
+        var sw = Z3_SWAPS[i];
+        if (!appState.swapPicks[sw.id]) {
+          setFeedback('fb-z3b', false, `Choose a replacement word for all 3 corrupted sentences.`);
+          return;
+        }
+        if (appState.swapPicks[sw.id] !== sw.answer) {
+          setFeedback('fb-z3b', false, `Sentence ${i + 1} still does not fit. Check “take advantage of”, “eventually”, and “similarly” in the 17 Words tab.`);
+          return;
+        }
+      }
+      appState.solved.z3b = true;
+      renderAll();
+      saveState();
+    }
+
+    // Zone 4 handlers
+    function selectMatchLeft(id) {
+      appState.matchSelectedLeft = (appState.matchSelectedLeft === id) ? null : id;
+      renderStage();
+      saveState();
+    }
+
+    function selectMatchRight(rightWord) {
+      if (!appState.matchSelectedLeft) {
+        setFeedback('fb-z4a', false, `First click a phrase on the left, then click its matching word on the right.`);
+        return;
+      }
+      appState.matchPairs[appState.matchSelectedLeft] = rightWord;
+      appState.matchSelectedLeft = null;
+      renderStage();
+      saveState();
+    }
+
+    function clearZone4A() {
+      appState.matchSelectedLeft = null;
+      appState.matchPairs = { m1: null, m2: null, m3: null, m4: null };
+      renderStage();
+      saveState();
+    }
+
+    function checkZone4A() {
+      var keys = [`m1`, `m2`, `m3`, `m4`];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (!appState.matchPairs[k]) {
+          setFeedback('fb-z4a', false, `Match all 4 phrases before verifying.`);
+          return;
+        }
+        if (appState.matchPairs[k] !== Z4_MATCH_ANS[k]) {
+          setFeedback('fb-z4a', false, `Check "${Z4_LEFT[i].label}": “${appState.matchPairs[k]}” is not the right partner.`);
+          return;
+        }
+      }
+      appState.solved.z4a = true;
+      renderAll();
+      saveState();
+    }
+
+    function pickForm(id, val) {
+      appState.formPicks[id] = val;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone4B() {
+      for (var i = 0; i < Z4_FORMS.length; i++) {
+        var fm = Z4_FORMS[i];
+        if (!appState.formPicks[fm.id]) {
+          setFeedback('fb-z4b', false, `Pick a word form for all 3 sentences.`);
+          return;
+        }
+        if (appState.formPicks[fm.id] !== fm.answer) {
+          setFeedback('fb-z4b', false, `Sentence ${i + 1} needs a different part of speech (adj. vs n., or adj. vs adv.).`);
+          return;
+        }
+      }
+      appState.solved.z4b = true;
+      renderAll();
+      saveState();
+    }
+
+    function pickTile(which, letterIdx) {
+      var arr = which === 1 ? appState.tile1Picked : appState.tile2Picked;
+      if (arr.indexOf(letterIdx) === -1) {
+        arr.push(letterIdx);
+      }
+      renderStage();
+      saveState();
+    }
+
+    function removeTile(which, pos) {
+      var arr = which === 1 ? appState.tile1Picked : appState.tile2Picked;
+      arr.splice(pos, 1);
+      renderStage();
+      saveState();
+    }
+
+    function clearTiles(which) {
+      if (which === 1) appState.tile1Picked = [];
+      else appState.tile2Picked = [];
+      renderStage();
+      saveState();
+    }
+
+    function getSpelledWord(cfg, picked) {
+      var out = '';
+      for (var i = 0; i < picked.length; i++) {
+        out += cfg.letters[picked[i]];
+      }
+      return out;
+    }
+
+    function checkZone4C() {
+      var w1 = getSpelledWord(Z4_SCRAMBLE_1, appState.tile1Picked);
+      var w2 = getSpelledWord(Z4_SCRAMBLE_2, appState.tile2Picked);
+      if (w1 !== Z4_SCRAMBLE_1.word) {
+        setFeedback('fb-z4c', false, `Word 1 is currently “${w1 || '(empty)'}”. Hint: starts with F and means “well-known”.`);
+        return;
+      }
+      if (w2 !== Z4_SCRAMBLE_2.word) {
+        setFeedback('fb-z4c', false, `Word 2 is currently “${w2 || '(empty)'}”. Hint: starts with C and means “intelligent”.`);
+        return;
+      }
+      appState.solved.z4c = true;
+      renderAll();
+      saveState();
+    }
+
+    // Zone 5 handlers
+    function pickBlueprint(id, val) {
+      appState.bpPicks[id] = val;
+      saveState();
+    }
+
+    function checkZone5A() {
+      for (var i = 0; i < Z5_BLUEPRINTS.length; i++) {
+        var bp = Z5_BLUEPRINTS[i];
+        if (!appState.bpPicks[bp.id]) {
+          setFeedback('fb-z5a', false, `Select a main idea for ${bp.label}.`);
+          return;
+        }
+        if (appState.bpPicks[bp.id] !== bp.answer) {
+          setFeedback('fb-z5a', false, `${bp.label} does not match that idea. Check the paragraph in the Field Manual!`);
+          return;
+        }
+      }
+      appState.solved.z5a = true;
+      renderAll();
+      saveState();
+    }
+
+    function pickTF(id, val) {
+      appState.tfPicks[id] = val;
+      renderStage();
+      saveState();
+    }
+
+    function checkZone5B() {
+      for (var i = 0; i < Z5_TF.length; i++) {
+        var item = Z5_TF[i];
+        if (!appState.tfPicks[item.id]) {
+          setFeedback('fb-z5b', false, `Mark True or False for all 3 statements.`);
+          return;
+        }
+        if (appState.tfPicks[item.id] !== item.answer) {
+          var hintMsg = i === 0
+            ? `Statement 1 is incorrect. Look closely at “easier” vs “harder” in Paragraph 1!`
+            : (i === 1
+              ? `Statement 2 is incorrect. Check Paragraph 3: “Studies have shown that the longer people stay inside...”`
+              : `Statement 3 is incorrect. Check the last sentence of Paragraph 4!`);
+          setFeedback('fb-z5b', false, hintMsg);
+          return;
+        }
+      }
+      appState.solved.z5b = true;
+      renderAll();
+      saveState();
+    }
+
+    function pressKeypad(digit) {
+      if ((appState.keypadInput || '').length >= 5) return;
+      appState.keypadInput = (appState.keypadInput || '') + digit;
+      renderStage();
+      saveState();
+    }
+
+    function backspaceKeypad() {
+      var cur = appState.keypadInput || '';
+      if (cur.length > 0) {
+        appState.keypadInput = cur.slice(0, -1);
+      }
+      renderStage();
+      saveState();
+    }
+
+    function clearKeypad() {
+      appState.keypadInput = '';
+      renderStage();
+      saveState();
+    }
+
+    function submitKeypad() {
+      if (!(appState.solved.z5a && appState.solved.z5b)) return;
+      if (appState.keypadInput === '31460') {
+        appState.solved.escaped = true;
+        renderAll();
+        saveState();
+      } else {
+        setFeedback('fb-z5c', false, `Incorrect code (“${appState.keypadInput}”). Check the 5 digits in your Master Exit Code box on the right!`);
+      }
+    }
+
+    function updatePledge(val) {
+      appState.pledgeText = val;
+      saveState();
+    }
+
+    function downloadEscapeReport() {
+      var pledge = (appState.pledgeText || '').trim() || `I will stay aware of convenience store strategies and avoid impulse traps.`;
+      var content = [
+        `24/7 MART: LOCKDOWN ESCAPE — LESSON 8 CERTIFICATE`,
+        `==================================================`,
+        `Status: ESCAPED (Exit Code: 3-1-4-6-0)`,
+        `Locks Cleared: 11 / 11`,
+        `Hints Used: ${appState.hintsUsedCount}`,
+        ``,
+        `Three Convenience Store Strategies Reviewed:`,
+        `1. Eye level is buy level (profitable items at eye level; toys on lower shelves).`,
+        `2. Impulse purchases near cash registers (small, cheap items & special offers).`,
+        `3. Spending more time in stores (seating/dining areas lead to buying more food).`,
+        ``,
+        `My Smart Shopper Habit:`,
+        pledge
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'lesson8-escape-certificate.txt'
+        });
+      }
+    }
+
+    function renderAll() {
+      renderZoneNav();
+      renderCodeHud();
+      renderFieldManual();
+      renderStage();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object' && saved.solved) {
+            appState = Object.assign(createDefaultState(), saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
